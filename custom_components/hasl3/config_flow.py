@@ -6,7 +6,6 @@ from typing import Any, Awaitable, Callable, cast
 
 import voluptuous as vol
 from homeassistant.config_entries import (
-    CONN_CLASS_CLOUD_POLL,
     ConfigEntry,
     ConfigEntryState,
     ConfigFlow,
@@ -167,7 +166,6 @@ class ConfigFlowHandler(ConfigFlow, LocationLookupMixin, domain=DOMAIN):
 
     VERSION = ConfigEntryVersion(SCHEMA_VERSION)
     MINOR_VERSION = SCHEMA_MINOR_VERSION
-    CONNECTION_CLASS = CONN_CLASS_CLOUD_POLL
 
     new_sensors = [
         SENSOR_DEPARTURE,

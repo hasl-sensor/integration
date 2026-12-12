@@ -59,8 +59,8 @@ class RouteDataUpdateCoordinator(DataUpdateCoordinator[dict]):
         self.destination: str = subentry.data[const.CONF_DESTINATION]
         self._sensor_id: str | None = subentry.data.get(const.CONF_SENSOR)
         self.subentry = subentry
-        self.get_device = lambda: get_dr(hass).async_get_device(
-            {(const.DOMAIN, subentry.subentry_id)}
+        self.get_device = lambda: get_dr(hass).async_get_device_by_identifier(
+            (const.DOMAIN, subentry.subentry_id), config_entry.entry_id
         )
         interval = timedelta(seconds=subentry.data[const.CONF_SCAN_INTERVAL])
 

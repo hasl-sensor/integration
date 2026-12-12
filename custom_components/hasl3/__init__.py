@@ -178,8 +178,8 @@ async def async_migrate_integration(hass: HomeAssistant) -> None:
             entry.entry_id,
         )
 
-        device = device_registry.async_get_device(
-            identifiers={(DOMAIN, DEVICE_GUID)}
+        device = device_registry.async_get_device_by_identifier(
+            (DOMAIN, DEVICE_GUID), entry.entry_id
         )
         if device is not None:
             device_registry.async_remove_device(
